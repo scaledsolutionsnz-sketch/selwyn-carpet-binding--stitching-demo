@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Private Feedback | Selwyn Carpet Binding &amp; Stitching</title>
+<meta name="description" content="Share private feedback with Selwyn Carpet Binding & Stitching." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23c2562b'/%3E%3Cpath d='M24 30h52M24 50h52M24 70h52' stroke='white' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand">
+      <span class="mark"><svg viewBox="0 0 100 100" fill="none"><path d="M24 30h52M24 50h52M24 70h52" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg></span>
+      <span>Selwyn Carpet Binding<small>Binding &amp; Stitching · Rolleston</small></span>
+    </a>
+    <div class="nav-cta">
+      <a href="index.html" class="btn btn-outline">Back to site</a>
+    </div>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center;color:#ffd9c4;">We're listening</span>
+    <h1>Tell us what went wrong</h1>
+    <p>Your feedback comes straight to Kelly — not posted publicly. We'd like the chance to put it right.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:680px;">
+    <form action="https://formsubmit.co/kelbarnz@gmail.com" method="POST" id="fbForm">
+      <input type="hidden" name="_subject" value="Private feedback — Selwyn Carpet Binding website" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <div class="field">
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" required placeholder="First and last name" />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required placeholder="you@email.co.nz" />
+      </div>
+      <div class="field">
+        <label for="rating">Your rating</label>
+        <input type="text" id="rating" name="rating" readonly />
+      </div>
+      <div class="field">
+        <label for="feedback">What could we have done better?</label>
+        <textarea id="feedback" name="feedback" required placeholder="Tell us what happened and how we can make it right…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send private feedback</button>
+    </form>
+
+    <div class="success" id="ok">
+      <h2 style="color:var(--accent-deep);font-size:1.4rem;margin-bottom:8px;">Thank you — we've got it</h2>
+      <p style="color:var(--accent-deep);">Kelly will read your feedback personally and be in touch. We appreciate you giving us the chance to make it right.</p>
+      <a href="index.html" class="btn btn-dark" style="margin-top:18px;">Back to home</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="border:0;margin:0;padding:0;justify-content:center;">
+      <span>© <span id="yr"></span> Selwyn Carpet Binding &amp; Stitching · Rolleston · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Pre-fill rating from URL
+  var params = new URLSearchParams(window.location.search);
+  var rating = params.get('rating');
+  var ratingField = document.getElementById('rating');
+  if (rating) { ratingField.value = rating + ' out of 5 stars'; }
+  else { ratingField.value = 'Not specified'; }
+
+  // Show success state after submit (AJAX so we stay on-page)
+  document.getElementById('fbForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target;
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function () { form.style.display = 'none'; document.getElementById('ok').classList.add('show'); window.scrollTo({ top: 0, behavior: 'smooth' }); })
+      .catch(function () { form.style.display = 'none'; document.getElementById('ok').classList.add('show'); });
+  });
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
